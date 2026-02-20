@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #0F212E;
+  --color-foreground: #B1BAD3;
+  --color-primary: #1475E1;
+  --color-primary-hover: #1A8AFF;
+  --color-accent: #00E701;
+  --color-accent-glow: #00E70133;
+  --color-surface: #213743;
+  --color-surface-light: #2F4553;
+  --color-surface-dark: #0A1A27;
+  --color-danger: #F31260;
+  --color-warning: #F5A623;
+  --color-gold: #FFD700;
+  --color-purple: #9945FF;
+  --color-sidebar: #1A2C38;
+  --color-card: #213743;
+  --color-card-hover: #2F4553;
+  --color-input: #0F212E;
+  --color-border: #2F4553;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2F4553 #0F212E;
+}
+
+body {
+  background: #0F212E;
+  color: #B1BAD3;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+@keyframes crash-line {
+  0% { stroke-dashoffset: 1000; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px #00E70133; }
+  50% { box-shadow: 0 0 40px #00E70166; }
+}
+
+@keyframes float-up {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-60px) scale(1.2); opacity: 0; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+  20%, 40%, 60%, 80% { transform: translateX(4px); }
+}
+
+@keyframes slot-spin {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-100%); }
+}
+
+@keyframes gradient-x {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes counter-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes mine-explode {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.5); }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+@keyframes dice-roll {
+  0% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(90deg) scale(0.8); }
+  50% { transform: rotate(180deg) scale(1.1); }
+  75% { transform: rotate(270deg) scale(0.9); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes neon-pulse {
+  0%, 100% { text-shadow: 0 0 10px #00E701, 0 0 20px #00E701, 0 0 40px #00E701; }
+  50% { text-shadow: 0 0 5px #00E701, 0 0 10px #00E701, 0 0 20px #00E701; }
+}
+
+@keyframes slide-in-right {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.animate-gradient-x {
+  background-size: 200% 200%;
+  animation: gradient-x 3s ease infinite;
+}
+
+.animate-neon-pulse {
+  animation: neon-pulse 2s ease-in-out infinite;
+}
+
+.animate-slide-in {
+  animation: slide-in-right 0.3s ease-out;
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+.animate-dice-roll {
+  animation: dice-roll 0.6s ease-in-out;
+}
+
+.game-card-hover {
+  transition: all 0.3s ease;
+}
+.game-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.crash-canvas {
+  background: radial-gradient(ellipse at bottom, #213743 0%, #0F212E 70%);
+}
