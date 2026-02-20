@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JabulStory.space | Account</title>
+    <meta
+      name="description"
+      content="Create your JABUL account or sign in to save wallet balance, bets, and game activity."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-page="auth">
+    <canvas id="spaceCanvas" aria-hidden="true"></canvas>
+    <div class="noise" aria-hidden="true"></div>
+
+    <div class="app">
+      <header class="topbar glass">
+        <a class="brand" href="/index.html" aria-label="Go to homepage">
+          <span class="brand-dot"></span>
+          <div>
+            <p class="brand-title">JABULSTORY.SPACE</p>
+            <p class="brand-subtitle">POLISHED CASINO DEMO</p>
+          </div>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a data-nav="home" href="/index.html">Live Crash</a>
+          <a data-nav="games" href="/games.html">Games</a>
+          <a data-nav="chat" href="/chat.html">Live Chat</a>
+          <a data-nav="auth" href="/auth.html">Account</a>
+        </nav>
+        <div class="top-actions">
+          <div class="balance-pill" title="Current JABUL wallet">
+            <span class="token-badge">JT</span>
+            <span data-balance>0</span>
+          </div>
+          <div id="accountSlot" class="account-slot"></div>
+        </div>
+      </header>
+
+      <main class="auth-layout">
+        <section class="panel glass auth-info">
+          <p class="eyebrow">ACCOUNT CENTER</p>
+          <h1>Sign up or log in</h1>
+          <p>
+            Create an account to save your wallet, profit stats, chat identity, and game activity. Everything runs
+            locally in your browser for this demo.
+          </p>
+          <ul class="rules-list">
+            <li>Instant signup with username, email, and password.</li>
+            <li>Balance persists across all pages on this website.</li>
+            <li>No real money transactions are processed.</li>
+          </ul>
+        </section>
+
+        <section class="panel glass auth-panel">
+          <div class="tabs">
+            <button id="tabSignin" class="tab-btn active" type="button">Sign In</button>
+            <button id="tabSignup" class="tab-btn" type="button">Sign Up</button>
+          </div>
+
+          <form id="signinForm" class="auth-form">
+            <label>
+              Email
+              <input id="loginEmail" type="email" required autocomplete="email" />
+            </label>
+            <label>
+              Password
+              <input id="loginPassword" type="password" minlength="6" required autocomplete="current-password" />
+            </label>
+            <button class="btn btn-primary wide" type="submit">Sign In</button>
+          </form>
+
+          <form id="signupForm" class="auth-form hidden">
+            <label>
+              Username
+              <input id="signupUsername" type="text" minlength="3" maxlength="24" required />
+            </label>
+            <label>
+              Email
+              <input id="signupEmail" type="email" required autocomplete="email" />
+            </label>
+            <label>
+              Password
+              <input id="signupPassword" type="password" minlength="6" required autocomplete="new-password" />
+            </label>
+            <label>
+              Confirm Password
+              <input id="signupConfirm" type="password" minlength="6" required autocomplete="new-password" />
+            </label>
+            <button class="btn btn-primary wide" type="submit">Create Account</button>
+          </form>
+
+          <div id="accountInfo" class="account-info"></div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>Demo only. Fake tokens, no real money and no real gambling transactions.</p>
+      </footer>
+    </div>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+    <script type="module" src="/scripts/auth.js"></script>
+  </body>
+</html>

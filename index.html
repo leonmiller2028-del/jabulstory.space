@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>JabulStory.space | JABUL Casino</title>
+    <title>JabulStory.space | JABUL Crash</title>
     <meta
       name="description"
-      content="JABUL Casino at JabulStory.space - animated demo with fake tokens and live crash-style visuals."
+      content="JABUL Casino for JabulStory.space with live crash simulation, account system, and animated casino pages."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,30 +16,33 @@
     />
     <link rel="stylesheet" href="/styles.css" />
   </head>
-  <body>
+  <body data-page="home">
     <canvas id="spaceCanvas" aria-hidden="true"></canvas>
-
     <div class="noise" aria-hidden="true"></div>
 
     <div class="app">
       <header class="topbar glass">
-        <div class="brand">
+        <a class="brand" href="/index.html" aria-label="Go to homepage">
           <span class="brand-dot"></span>
           <div>
             <p class="brand-title">JABULSTORY.SPACE</p>
-            <p class="brand-subtitle">JABUL CASINO DEMO</p>
+            <p class="brand-subtitle">POLISHED CASINO DEMO</p>
           </div>
-        </div>
+        </a>
 
-        <nav class="nav-links">
-          <a href="#live-crash">Live Crash</a>
-          <a href="#games">Games</a>
-          <a href="#feed">Live Bets</a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a data-nav="home" href="/index.html">Live Crash</a>
+          <a data-nav="games" href="/games.html">Games</a>
+          <a data-nav="chat" href="/chat.html">Live Chat</a>
+          <a data-nav="auth" href="/auth.html">Account</a>
         </nav>
 
-        <div class="balance-pill">
-          <span class="token-badge">JT</span>
-          <span id="tokenBalance">12,500</span>
+        <div class="top-actions">
+          <div class="balance-pill" title="Current JABUL wallet">
+            <span class="token-badge">JT</span>
+            <span data-balance>0</span>
+          </div>
+          <div id="accountSlot" class="account-slot"></div>
         </div>
       </header>
 
@@ -51,19 +54,19 @@
         <section class="panel glass crash-panel" id="live-crash">
           <div class="panel-header">
             <div>
-              <p class="eyebrow">LIVE GAME</p>
+              <p class="eyebrow">LIVE ORIGINAL</p>
               <h1>JABUL Crash</h1>
             </div>
             <div class="live-dot-wrap">
               <span class="live-dot"></span>
-              <span>LIVE</span>
+              <span>REAL-TIME SIM</span>
             </div>
           </div>
 
           <div class="multiplier-area">
             <p id="roundStateLabel">Round starts in 6s</p>
             <h2 id="multiplierValue">1.00x</h2>
-            <p id="roundMeta">Bust target hidden</p>
+            <p id="roundMeta">Connect your account to place live bets</p>
           </div>
 
           <canvas id="crashCanvas" width="900" height="280"></canvas>
@@ -75,9 +78,9 @@
             </label>
             <label>
               Auto Cashout (x)
-              <input id="autoCashoutInput" type="number" min="1.1" step="0.1" value="2.4" />
+              <input id="autoCashoutInput" type="number" min="1.1" step="0.1" value="2.6" />
             </label>
-            <button id="placeBetBtn" class="btn btn-primary">Place Bet</button>
+            <button id="placeBetBtn" class="btn btn-primary">Queue Bet</button>
             <button id="cashoutBtn" class="btn btn-secondary">Cash Out</button>
           </div>
 
@@ -88,34 +91,43 @@
             </div>
             <div class="data-pill">
               <span>Round Pot</span>
-              <strong id="roundPotLabel">6,200 JT</strong>
+              <strong id="roundPotLabel">0 JT</strong>
             </div>
             <div class="data-pill">
               <span>Players</span>
-              <strong id="roundPlayersLabel">152</strong>
+              <strong id="roundPlayersLabel">0</strong>
             </div>
             <div class="data-pill">
               <span>Last Bust</span>
-              <strong id="lastBustLabel">3.72x</strong>
+              <strong id="lastBustLabel">1.00x</strong>
             </div>
           </div>
 
+          <p id="sessionResult" class="session-result"></p>
           <div class="history" id="historyStrip"></div>
         </section>
 
         <aside class="right-column">
           <section class="panel glass">
             <div class="panel-header small">
-              <h3>JABUL Wallet</h3>
+              <h3>Account Wallet</h3>
             </div>
             <div class="wallet-grid">
               <div class="wallet-card">
-                <p>Available</p>
-                <strong id="walletAvailable">12,500 JT</strong>
+                <p>User</p>
+                <strong id="walletUser">Guest</strong>
               </div>
               <div class="wallet-card">
-                <p>Profit Today</p>
+                <p>Balance</p>
+                <strong id="walletAvailable">0 JT</strong>
+              </div>
+              <div class="wallet-card">
+                <p>Profit</p>
                 <strong id="walletProfit" class="up">+0 JT</strong>
+              </div>
+              <div class="wallet-card">
+                <p>Status</p>
+                <strong id="walletStatus">Sign in required for betting</strong>
               </div>
             </div>
           </section>
@@ -126,59 +138,69 @@
             </div>
             <ul id="liveFeed" class="feed-list"></ul>
           </section>
+
+          <section class="panel glass">
+            <div class="panel-header small">
+              <h3>Quick Live Chat</h3>
+              <a href="/chat.html" class="text-link">Open full chat</a>
+            </div>
+            <ul id="homeChatList" class="feed-list compact"></ul>
+            <form id="homeChatForm" class="inline-form">
+              <input id="homeChatInput" type="text" maxlength="180" placeholder="Type message..." />
+              <button class="btn btn-primary" type="submit">Send</button>
+            </form>
+            <p class="hint" id="homeChatHint"></p>
+          </section>
         </aside>
       </main>
 
-      <section class="panel glass games-panel" id="games">
+      <section class="panel glass games-panel">
         <div class="panel-header small">
-          <h3>Popular Live Games</h3>
+          <h3>Featured Games</h3>
+          <a href="/games.html" class="text-link">Browse all games</a>
         </div>
-        <div class="games-grid" id="gamesGrid">
+        <div class="games-grid">
           <article class="game-card">
             <div class="game-header">
               <h4>JABUL Crash</h4>
               <span class="badge live">Live</span>
             </div>
-            <p>Instant multi-bust rounds</p>
-            <strong data-dynamic="players">1,284 players</strong>
+            <p>Fast multiplier rounds with auto cashout control.</p>
+            <strong>Originals</strong>
           </article>
-
           <article class="game-card">
             <div class="game-header">
-              <h4>Lightning Dice</h4>
+              <h4>Infinity Dice</h4>
               <span class="badge hot">Hot</span>
             </div>
-            <p>Turbo RTP demo table</p>
-            <strong data-dynamic="volume">42,100 JT volume</strong>
+            <p>Custom win chance with instant result engine.</p>
+            <strong>Table</strong>
           </article>
-
+          <article class="game-card">
+            <div class="game-header">
+              <h4>Neon Roulette</h4>
+              <span class="badge live">Live</span>
+            </div>
+            <p>European style wheel with high-contrast visuals.</p>
+            <strong>Live Casino</strong>
+          </article>
           <article class="game-card">
             <div class="game-header">
               <h4>Mines Rush</h4>
               <span class="badge new">New</span>
             </div>
-            <p>Grid chain multipliers</p>
-            <strong data-dynamic="players">864 players</strong>
-          </article>
-
-          <article class="game-card">
-            <div class="game-header">
-              <h4>Neon Plinko</h4>
-              <span class="badge live">Live</span>
-            </div>
-            <p>Ultra risk mode enabled</p>
-            <strong data-dynamic="volume">31,900 JT volume</strong>
+            <p>Climb multipliers by dodging hidden bombs.</p>
+            <strong>Originals</strong>
           </article>
         </div>
       </section>
 
       <footer class="footer">
-        <p>For entertainment/demo purposes only. No real gambling, no real money.</p>
+        <p>Demo only. Fake tokens, no real money and no real gambling transactions.</p>
       </footer>
     </div>
 
     <div id="toast" class="toast" aria-live="polite"></div>
-
-    <script type="module" src="/main.js"></script>
+    <script type="module" src="/scripts/home.js"></script>
   </body>
 </html>

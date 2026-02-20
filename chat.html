@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JabulStory.space | Live Chat</title>
+    <meta
+      name="description"
+      content="Join JABUL Casino live chat with persistent message feed and realtime bot activity."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-page="chat">
+    <canvas id="spaceCanvas" aria-hidden="true"></canvas>
+    <div class="noise" aria-hidden="true"></div>
+
+    <div class="app">
+      <header class="topbar glass">
+        <a class="brand" href="/index.html" aria-label="Go to homepage">
+          <span class="brand-dot"></span>
+          <div>
+            <p class="brand-title">JABULSTORY.SPACE</p>
+            <p class="brand-subtitle">POLISHED CASINO DEMO</p>
+          </div>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a data-nav="home" href="/index.html">Live Crash</a>
+          <a data-nav="games" href="/games.html">Games</a>
+          <a data-nav="chat" href="/chat.html">Live Chat</a>
+          <a data-nav="auth" href="/auth.html">Account</a>
+        </nav>
+        <div class="top-actions">
+          <div class="balance-pill" title="Current JABUL wallet">
+            <span class="token-badge">JT</span>
+            <span data-balance>0</span>
+          </div>
+          <div id="accountSlot" class="account-slot"></div>
+        </div>
+      </header>
+
+      <section class="ticker glass">
+        <p id="tickerText"></p>
+      </section>
+
+      <main class="layout">
+        <section class="panel glass chat-main">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">COMMUNITY</p>
+              <h1>Live Chat</h1>
+            </div>
+            <div class="quick-stats">
+              <span class="mini-stat"><strong id="chatOnlineCount">0</strong> online</span>
+              <span class="mini-stat"><strong id="chatTotalCount">0</strong> messages</span>
+            </div>
+          </div>
+          <ul id="chatMessages" class="chat-list"></ul>
+          <form id="chatForm" class="inline-form">
+            <input id="chatInput" type="text" maxlength="240" placeholder="Message the table..." />
+            <button class="btn btn-primary" type="submit">Send</button>
+          </form>
+          <p id="chatHint" class="hint"></p>
+        </section>
+
+        <aside class="right-column">
+          <section class="panel glass">
+            <div class="panel-header small">
+              <h3>Channel Mood</h3>
+            </div>
+            <div class="mood-grid">
+              <div class="wallet-card">
+                <p>Current vibe</p>
+                <strong id="moodLabel">Bullish</strong>
+              </div>
+              <div class="wallet-card">
+                <p>Biggest callout</p>
+                <strong id="bigCallout">12.50x</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel glass">
+            <div class="panel-header small">
+              <h3>Online Users</h3>
+            </div>
+            <ul id="onlineList" class="feed-list compact"></ul>
+          </section>
+        </aside>
+      </main>
+
+      <footer class="footer">
+        <p>Demo only. Fake tokens, no real money and no real gambling transactions.</p>
+      </footer>
+    </div>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+    <script type="module" src="/scripts/chat.js"></script>
+  </body>
+</html>
