@@ -1,0 +1,30 @@
+{
+  "name": "jabulstory-space-casino-demo",
+  "version": "1.0.0",
+  "description": "Stake-inspired fake gambling demo for jabulstory.space",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/leonmiller2028-del/jabulstory.space.git"
+  },
+  "keywords": [
+    "vite",
+    "casino",
+    "demo",
+    "animation"
+  ],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/leonmiller2028-del/jabulstory.space/issues"
+  },
+  "homepage": "https://github.com/leonmiller2028-del/jabulstory.space#readme",
+  "devDependencies": {
+    "vite": "^7.3.1"
+  }
+}
