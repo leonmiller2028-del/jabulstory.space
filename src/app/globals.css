@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand: #00e701;
+  --surface-900: #0f1923;
+  --surface-800: #1a2c38;
+  --surface-700: #213743;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2f4553 #1a2c38;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #1a2c38;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #2f4553;
+  border-radius: 3px;
+}
+
+body {
+  background: #0f1923;
+  color: #ffffff;
+  font-family: system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 10px #00e70180, 0 0 20px #00e70140, 0 0 40px #00e70120;
+  }
+
+  .text-glow-red {
+    text-shadow: 0 0 10px #ef444480, 0 0 20px #ef444440;
+  }
+
+  .box-glow {
+    box-shadow: 0 0 15px #00e70130, 0 0 30px #00e70115;
+  }
+
+  .box-glow-blue {
+    box-shadow: 0 0 15px #1475e130, 0 0 30px #1475e115;
+  }
+
+  .gradient-border {
+    border: 1px solid transparent;
+    background-clip: padding-box;
+    position: relative;
+  }
+
+  .gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, #00e701, #1475e1);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  .neon-line {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      #00e701,
+      #1475e1,
+      transparent
+    );
+    height: 1px;
+  }
+
+  .shimmer-bg {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      #ffffff10 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+}
+
+@keyframes rocketTrail {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.5);
+  }
+}
+
+.crash-graph-line {
+  filter: drop-shadow(0 0 8px #00e701) drop-shadow(0 0 16px #00e70180);
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  pointer-events: none;
+}
